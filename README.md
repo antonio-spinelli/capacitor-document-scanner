@@ -125,6 +125,20 @@ iOS requires the following usage description be added and filled out for your ap
 
 Read about [Configuring `Info.plist`](https://capacitorjs.com/docs/ios/configuration#configuring-infoplist) in the [iOS Guide](https://capacitorjs.com/docs/ios) for more information on setting iOS permissions in Xcode
 
+### Maintaining the native iOS scanner
+
+The Swift sources in [`ios/Plugin/DocScanner`](./ios/Plugin/DocScanner) are vendored,
+unmodified, from WebsiteBeaver's
+[`ios-document-scanner` at revision `d32a8b73039e99e4d4f0f17a3ea05106e704315e`](https://github.com/WebsiteBeaver/ios-document-scanner/tree/d32a8b73039e99e4d4f0f17a3ea05106e704315e).
+They are regular tracked files, not a Git submodule, so installations from a Git
+dependency or an npm package include the scanner without additional downloads.
+
+To update the scanner, review and copy the upstream Swift sources, preserve any
+upstream license and copyright notices, and update the revision recorded above.
+Before publishing or updating an application's dependency, run `npm pack --dry-run`
+and check that all four Swift files in `ios/Plugin/DocScanner` are included, then
+validate an iOS build.
+
 ## Documentation
 
 <docgen-index>
